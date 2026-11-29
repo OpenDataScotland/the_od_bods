@@ -58,7 +58,7 @@ def fetch_category_links():
     Returns:
         list_of_links (List): A list of URLs linking to the pages for each data category.
     """
-    initial_req = requests.get(ODR_URL, get_headers())
+    initial_req = requests.get(ODR_URL, headers=get_headers(), timeout=60)
     initial_soup = BeautifulSoup(initial_req.text, "html.parser")
     data_button = initial_soup.find("li", id="menu-item-41")
     dropdown_list = data_button.find_all("li")
@@ -79,7 +79,7 @@ def fetch_data_page_urls(url: str) -> list:
     Returns:
         data_page_urls (List): A list of URLs linking to the parent pages for the datasets.
     """
-    req = requests.get(url, get_headers())  # opens page for each data category
+    req = requests.get(url, headers=get_headers(), timeout=60)  # opens page for each data category
     soup = BeautifulSoup(req.content, "html.parser")
 
     data_page_urls = []
@@ -352,7 +352,7 @@ def main():
         logger.info("Getting data")
         for url in url_list:
             logger.info("Getting {}", url)
-            req = requests.get(url, get_headers())
+            req = requests.get(url, headers=get_headers(), timeout=60)
             soup = BeautifulSoup(req.content, "html.parser")
             list_of_asset_urls = fetch_asset_urls(soup)
             fetched_file_size = fetch_file_size(soup)

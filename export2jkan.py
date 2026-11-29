@@ -6,6 +6,7 @@ import pandas as pd
 import yaml
 from loguru import logger
 from utils.export2jkan_functions import (
+    FIELD_NAMES,
     DataFile,
     Dataset,
     find_field_index,
@@ -32,6 +33,12 @@ def main():
     """
 
     merged_data = pd.read_json("data/merged_output.json", orient="records").fillna("")
+
+    # Records are read by position below, so make sure the columns are in the expected order
+    missing_fields = [f for f in FIELD_NAMES if f not in merged_data.columns]
+    if missing_fields:
+        logger.warning("merged_output.json is missing fields {}. They will be left blank.", missing_fields)
+    merged_data = merged_data.reindex(columns=FIELD_NAMES, fill_value="")
 
     # CLEAN: Strip the date from the ISO8601 format
     strip_date_from_iso8601(merged_data, ["DateCreated", "DateUpdated"])

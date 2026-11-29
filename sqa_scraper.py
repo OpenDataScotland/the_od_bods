@@ -64,7 +64,7 @@ def fetch_available_years():
         list_of_links (List): A list of URLs linking to the pages for each data category.
     """
     dict_of_links = {}
-    initial_req = SESSION.get(ODR_URL, headers=get_headers())
+    initial_req = SESSION.get(ODR_URL, headers=get_headers(), timeout=60)
     initial_soup = BeautifulSoup(initial_req.text, "html.parser")
     data_button = initial_soup.find("select", id="selYear")
     dropdown_list = data_button.find_all("option")
@@ -91,7 +91,7 @@ def fetch_year_page(link: str) -> BeautifulSoup:
     Returns:
         BeautifulSoup object of the pages.
     """
-    req = SESSION.get(link, headers=get_headers())
+    req = SESSION.get(link, headers=get_headers(), timeout=60)
     return BeautifulSoup(req.content, "html.parser")
 
 

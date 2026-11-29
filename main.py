@@ -1,5 +1,7 @@
+import sys
 from loguru import logger
 import utilities
+from run_report import report as run_report
 import arcgis
 import usmart
 import ckan
@@ -53,19 +55,36 @@ if __name__ == "__main__":
     logger.info("Running DCAT scraper")
     dcat.processor.process()
 
-    logger.info("Running East Ayrshire static scraper")
-    east_ayrshire_scraper.main()
-
-    logger.info("Running Moray Council static scraper")
-    moray_council_scraper.main()
-
-    logger.info("Running National Library of Scotland static scraper")
-    nls_scraper.main()
-
-    logger.info("Running SQA static scraper")
-    sqa_scraper.main()
+    # Static scrapers each write a single CSV. Run them in isolation so one failing site doesn't stop the others.
+    STATIC_SCRAPERS = [
+        ("East Ayrshire Council", east_ayrshire_scraper.main, "data/scraped-results/output_east_ayrshire.csv"),
+        ("Moray Council", moray_council_scraper.main, "data/scraped-results/output_moray.csv"),
+        ("National Library of Scotland", nls_scraper.main, "data/scraped-results/output_nls.csv"),
+        ("SQA", sqa_scraper.main, "data/scraped-results/output_sqa.csv"),
+    ]
+    for name, scraper, output_path in STATIC_SCRAPERS:
+        logger.info("Running {} static scraper", name)
+        run_report.run_source(name, "scraper", output_path, scraper)
 
     logger.info("Running Scottish Parliament scraper")
     scottish_parliament.processor.process("json")
 
     logger.info("Scraping complete")
+
+    report = run_report.save()
+    summary = report["summary"]
+    logger.info(
+        "{} of {} sources succeeded, {} empty, {} failed. {} records harvested",
+        summary["succeeded"],
+        summary["sources"],
+        summary["empty"],
+        summary["failed"],
+        summary["records"],
+    )
+    for source in run_report.failed_sources:
+        logger.error("FAILED: {} ({}): {}", source["name"], source["processor"], source["error"])
+
+    # Don't go on to merge and export if nothing was harvested, as that would empty the site
+    if summary["records"] == 0:
+        logger.error("No records were harvested from any source. Stopping before merge and export.")
+        sys.exit(1)

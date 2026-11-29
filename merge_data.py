@@ -92,7 +92,9 @@ def main():
                         ),
                     ]
                 )
-    source_dcat["DateUpdated"] = source_dcat["DateUpdated"].dt.tz_localize(None)
+    # Guard against every DCAT source failing, which leaves an empty frame with no date column
+    if "DateUpdated" in source_dcat and pd.api.types.is_datetime64_any_dtype(source_dcat["DateUpdated"]):
+        source_dcat["DateUpdated"] = source_dcat["DateUpdated"].dt.tz_localize(None)
     # source_dcat["DateCreated"] = source_dcat["DateCreated"].dt.tz_localize(None) ### DateCreated currently not picked up in dcat so all are NULL
     source_dcat["Source"] = "DCAT feed"
     # endregion
@@ -119,7 +121,12 @@ def main():
     # From Scottish Parliament
     logger.info("\tMerging Scottish Parliament...")
     path = "data/bespoke_ScottishParliament/Scottish Parliament.json"
-    scottish_parliament_scraped = pd.read_json(path, convert_dates=["dateCreated", "dateUpdated"])
+    if os.path.exists(path):
+        scottish_parliament_scraped = pd.read_json(path, convert_dates=["dateCreated", "dateUpdated"])
+    else:
+        # The Scottish Parliament source failed this run (see data/run_report.json)
+        logger.warning("{} not found. Skipping Scottish Parliament.", path)
+        scottish_parliament_scraped = pd.DataFrame()
 
     for index, row in scottish_parliament_scraped.iterrows():      
         resources = pd.json_normalize(row["resources"])

@@ -8,6 +8,14 @@ import time
 from functools import wraps
 from loguru import logger
 
+try:
+    from run_report import report as run_report
+except ImportError:
+    from .run_report import report as run_report
+
+# Seconds to wait for a response before giving up, so one slow source can't hang the run
+REQUEST_TIMEOUT = 60
+
 class Processor:
     # Type should be one of the following: 'dcat', 'arcgis', 'usmart'
     def __init__(self, type):
@@ -70,7 +78,7 @@ class Processor:
 
     @retry(HTTPError, tries=3, delay=60, backoff=2)
     def urlopen_with_retry(self, req):
-        return request.urlopen(req)
+        return request.urlopen(req, timeout=REQUEST_TIMEOUT)
 
     def get_urls(self):
         with open("sources.csv", "r", encoding="utf-8") as file:
@@ -100,6 +108,15 @@ class Processor:
                 "error_code": "",
                 "error_reason": str(err2.reason),
             }
+        except OSError as err3:
+            # Timeouts and connection resets while reading the response aren't wrapped in URLError
+            logger.exception("{} cannot be accessed. The request failed: {}", url, err3)
+            error_dict = {
+                "url": url,
+                "error_code": "",
+                "error_reason": f"{type(err3).__name__}: {err3}",
+            }
+        run_report.record_http_error(**error_dict)
         with open("log.json", "a") as f:
             json.dump(error_dict, f)
         with open("log.md", "a") as file:
@@ -162,4 +179,6 @@ class Processor:
 
         for name, url in self.urls.items():
             logger.info("{}", name)
-            self.get_datasets(name, url, os.path.join("data", self.type, f"{name}.{file_type}"))
+            fname = os.path.join("data", self.type, f"{name}.{file_type}")
+            # Isolate each source so one failure doesn't stop the others
+            run_report.run_source(name, self.type, fname, self.get_datasets, name, url, fname)

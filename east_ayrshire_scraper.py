@@ -41,7 +41,7 @@ def get_all_files():
         headers (List) : list of csv files.
     """
     url = URL_COUNCIL + URL_PAGE
-    req = requests.get(url, get_headers())
+    req = requests.get(url, headers=get_headers(), timeout=60)
     soup = BeautifulSoup(req.content, "html.parser")
     list_of_a_tags = soup.find_all("a", href=True)
     list_of_files = []
@@ -62,7 +62,7 @@ def csv_file_metadata(file_loc):
     Returns:
         number_of_records (int), total_bytes (int) : total number of records and total number of bytes of .csv files.
     """
-    text = requests.get(URL_COUNCIL + file_loc, get_headers()).text
+    text = requests.get(URL_COUNCIL + file_loc, headers=get_headers(), timeout=60).text
     lines = text.splitlines()
     data = csv.reader(lines)
     number_of_records = len(list(data)) - 1

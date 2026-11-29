@@ -25,6 +25,9 @@ class ProcessorARCGIS(Processor):
                     logger.info("Next {}", url)
                 else:
                     break
+            else:
+                # The page couldn't be fetched (already retried in get_json), so stop rather than loop forever
+                raise RuntimeError(f"Failed to fetch {url}")
 
         logger.info("Found {} datasets", len(datasets))
 

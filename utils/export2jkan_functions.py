@@ -71,6 +71,31 @@ def strip_date_from_iso8601(dataframe, date_columns):
         dataframe[col] = dataframe[col].str.split("T").str[0]
 
 
+# Column order expected by find_field_index. export2jkan reorders merged_output.json to this
+# order, as pandas can otherwise put columns in a different order (e.g. when a source type has no data).
+FIELD_NAMES = [
+    "Title",
+    "Owner",
+    "PageURL",
+    "AssetURL",
+    "FileName",
+    "DateCreated",
+    "DateUpdated",
+    "FileSize",
+    "FileSizeUnit",
+    "FileType",
+    "NumRecords",
+    "OriginalTags",
+    "ManualTags",
+    "License",
+    "Description",
+    "Source",
+    "AssetStatus",
+    "ODSCategories",
+    "ODSCategories_Keywords",
+]
+
+
 # TODO: This really isn't a great way to pull fields now that we're using JSON. We should probably just use the field names directly.
 def find_field_index(field_name):
     """
@@ -83,28 +108,7 @@ def find_field_index(field_name):
         ValueError: If the field name is not found in the list.
     """
 
-    field_names = [
-        "Title",
-        "Owner",
-        "PageURL",
-        "AssetURL",
-        "FileName",
-        "DateCreated",
-        "DateUpdated",
-        "FileSize",
-        "FileSizeUnit",
-        "FileType",
-        "NumRecords",
-        "OriginalTags",
-        "ManualTags",
-        "License",
-        "Description",
-        "Source",
-        "AssetStatus",
-        "ODSCategories",
-        "ODSCategories_Keywords",
-    ]
-    return field_names.index(field_name)
+    return FIELD_NAMES.index(field_name)
 
 
 def split_tags(tags):
