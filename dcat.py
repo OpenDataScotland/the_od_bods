@@ -49,10 +49,28 @@ class ProcessorDCAT(Processor):
 
                 description = dataset.get("dct:description", "").strip("\u200b")
 
-                dataset_resources = dataset.get("dcat:distribution")
+                dataset_resources = dataset.get("dcat:distribution") or []
+
+                # A single distribution may be returned as an object rather than an array
+                if isinstance(dataset_resources, dict):
+                    dataset_resources = [dataset_resources]
 
                 for resource in dataset_resources:
-                    resource_link = resource.get("dcat:accessURL", {}).get("@id", "")
+                    # ArcGIS Hub feeds can include empty strings in the distribution array
+                    if not isinstance(resource, dict):
+                        logger.warning(
+                            "Skipping malformed distribution {!r} for dataset {}",
+                            resource,
+                            original_dataset_link,
+                        )
+                        continue
+
+                    access_url = resource.get("dcat:accessURL", {})
+                    resource_link = (
+                        access_url.get("@id", "")
+                        if isinstance(access_url, dict)
+                        else access_url
+                    )
                     file_name = resource.get("dct:description", "")
                     file_type = resource.get("dct:title", "")
 
