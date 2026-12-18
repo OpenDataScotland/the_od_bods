@@ -1,14 +1,14 @@
 {
-  "started_at": "2026-12-18T12:37:32+00:00",
-  "finished_at": "2026-12-18T13:09:13+00:00",
+  "started_at": "2026-12-18T17:28:28+00:00",
+  "finished_at": "2026-12-18T17:57:53+00:00",
   "summary": {
     "sources": 23,
     "succeeded": 19,
     "empty": 1,
     "failed": 3,
-    "records": 10815,
-    "datasets": 2648,
-    "http_errors": 2
+    "records": 10814,
+    "datasets": 2647,
+    "http_errors": 3
   },
   "sources": [
     {
@@ -19,7 +19,7 @@
       "datasets": 85,
       "previous_records": 85,
       "http_errors": 0,
-      "duration_seconds": 2.8,
+      "duration_seconds": 1.7,
       "error": null
     },
     {
@@ -30,7 +30,7 @@
       "datasets": 50,
       "previous_records": 50,
       "http_errors": 0,
-      "duration_seconds": 1.7,
+      "duration_seconds": 1.1,
       "error": null
     },
     {
@@ -41,7 +41,7 @@
       "datasets": 79,
       "previous_records": 79,
       "http_errors": 0,
-      "duration_seconds": 2.4,
+      "duration_seconds": 1.6,
       "error": null
     },
     {
@@ -52,7 +52,7 @@
       "datasets": 19,
       "previous_records": 19,
       "http_errors": 0,
-      "duration_seconds": 0.7,
+      "duration_seconds": 0.4,
       "error": null
     },
     {
@@ -63,18 +63,18 @@
       "datasets": 0,
       "previous_records": null,
       "http_errors": 1,
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.3,
       "error": "No output produced (source may be unreachable). Last HTTP error:  [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)"
     },
     {
       "name": "Spatial Hub",
       "processor": "ckan",
       "status": "ok",
-      "records": 1033,
-      "datasets": 493,
+      "records": 1032,
+      "datasets": 492,
       "previous_records": 1033,
-      "http_errors": 0,
-      "duration_seconds": 847.7,
+      "http_errors": 1,
+      "duration_seconds": 818.6,
       "error": null
     },
     {
@@ -83,9 +83,9 @@
       "status": "ok",
       "records": 1199,
       "datasets": 106,
-      "previous_records": 1183,
+      "previous_records": 1199,
       "http_errors": 0,
-      "duration_seconds": 220.9,
+      "duration_seconds": 170.1,
       "error": null
     },
     {
@@ -96,7 +96,7 @@
       "datasets": 291,
       "previous_records": 291,
       "http_errors": 0,
-      "duration_seconds": 432.0,
+      "duration_seconds": 415.0,
       "error": null
     },
     {
@@ -107,7 +107,7 @@
       "datasets": 52,
       "previous_records": 386,
       "http_errors": 0,
-      "duration_seconds": 8.3,
+      "duration_seconds": 6.1,
       "error": null
     },
     {
@@ -118,7 +118,7 @@
       "datasets": 138,
       "previous_records": 797,
       "http_errors": 0,
-      "duration_seconds": 18.9,
+      "duration_seconds": 12.4,
       "error": null
     },
     {
@@ -129,7 +129,7 @@
       "datasets": 64,
       "previous_records": 444,
       "http_errors": 0,
-      "duration_seconds": 11.1,
+      "duration_seconds": 7.2,
       "error": null
     },
     {
@@ -138,9 +138,9 @@
       "status": "ok",
       "records": 60,
       "datasets": 10,
-      "previous_records": 71,
+      "previous_records": 60,
       "http_errors": 0,
-      "duration_seconds": 2.0,
+      "duration_seconds": 1.7,
       "error": null
     },
     {
@@ -151,7 +151,7 @@
       "datasets": 124,
       "previous_records": 768,
       "http_errors": 0,
-      "duration_seconds": 15.5,
+      "duration_seconds": 11.3,
       "error": null
     },
     {
@@ -162,7 +162,7 @@
       "datasets": 0,
       "previous_records": null,
       "http_errors": 1,
-      "duration_seconds": 180.8,
+      "duration_seconds": 180.7,
       "error": "No output produced (source may be unreachable). Last HTTP error: 500 Internal Server Error"
     },
     {
@@ -173,7 +173,7 @@
       "datasets": 56,
       "previous_records": 336,
       "http_errors": 0,
-      "duration_seconds": 7.5,
+      "duration_seconds": 6.8,
       "error": null
     },
     {
@@ -184,7 +184,7 @@
       "datasets": 140,
       "previous_records": 865,
       "http_errors": 0,
-      "duration_seconds": 18.0,
+      "duration_seconds": 14.6,
       "error": null
     },
     {
@@ -195,7 +195,7 @@
       "datasets": 76,
       "previous_records": 595,
       "http_errors": 0,
-      "duration_seconds": 11.2,
+      "duration_seconds": 8.3,
       "error": null
     },
     {
@@ -206,7 +206,7 @@
       "datasets": 680,
       "previous_records": 2878,
       "http_errors": 0,
-      "duration_seconds": 82.8,
+      "duration_seconds": 62.6,
       "error": null
     },
     {
@@ -217,7 +217,7 @@
       "datasets": 0,
       "previous_records": 0,
       "http_errors": 0,
-      "duration_seconds": 0.8,
+      "duration_seconds": 0.7,
       "error": null
     },
     {
@@ -228,7 +228,7 @@
       "datasets": 5,
       "previous_records": 5,
       "http_errors": 0,
-      "duration_seconds": 1.6,
+      "duration_seconds": 2.3,
       "error": null
     },
     {
@@ -239,7 +239,7 @@
       "datasets": 0,
       "previous_records": null,
       "http_errors": 0,
-      "duration_seconds": 0.2,
+      "duration_seconds": 0.3,
       "error": "AttributeError: 'NoneType' object has no attribute 'find_all'"
     },
     {
@@ -250,7 +250,7 @@
       "datasets": 36,
       "previous_records": 637,
       "http_errors": 0,
-      "duration_seconds": 31.5,
+      "duration_seconds": 37.9,
       "error": null
     },
     {
@@ -261,7 +261,7 @@
       "datasets": 144,
       "previous_records": 288,
       "http_errors": 0,
-      "duration_seconds": 2.3,
+      "duration_seconds": 2.4,
       "error": null
     }
   ],
@@ -270,6 +270,11 @@
       "url": "https://opendata.angus.gov.uk/api/3/action/package_list",
       "error_code": "",
       "error_reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)"
+    },
+    {
+      "url": "https://data.spatialhub.scot//api/3/action/package_show?id=paths_and_core_paths-ca",
+      "error_code": "",
+      "error_reason": "_ssl.c:1130: The handshake operation timed out"
     },
     {
       "url": "https://gisdata-nlcmaps.opendata.arcgis.com/api/feed/dcat-ap/2.0.1.json",
