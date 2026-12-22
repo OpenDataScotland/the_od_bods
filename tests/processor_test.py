@@ -125,3 +125,14 @@ def test_get_datasets():
     url = "test_url"
     fname = "test_file"
     assert mock_processor.get_datasets(name, url, fname) == "getting data"
+
+
+def test_ssl_context_includes_angus_intermediate():
+    """the shared SSL context loads the GlobalSign intermediate Angus omits (#290)"""
+    from ..processor import SSL_CONTEXT
+
+    common_names = [
+        dict(rdn[0] for rdn in ca["subject"]).get("commonName")
+        for ca in SSL_CONTEXT.get_ca_certs()
+    ]
+    assert "GlobalSign RSA OV SSL CA 2018" in common_names
