@@ -8,7 +8,7 @@ glasgow,"https://open-data-design-glasgowgis.hub.arcgis.com/api/feed/dcat-ap/2.0
 edinburgh,"https://city-of-edinburgh-council-open-spatial-data-cityofedinburgh.hub.arcgis.com/api/feed/dcat-ap/2.0.1.json",dcat
 highland,"https://map-highland.opendata.arcgis.com/api/feed/dcat-ap/2.0.1.json",dcat
 north_ayrshire,"https://maps-north-ayrshire.opendata.arcgis.com/api/feed/dcat-ap/2.0.1.json",dcat
-north_lanarkshire,"https://gisdata-nlcmaps.opendata.arcgis.com/api/feed/dcat-ap/2.0.1.json",dcat
+north_lanarkshire,"https://opendata-northlan.hub.arcgis.com/api/feed/dcat-ap/2.0.1.json",dcat
 Aberdeen City Council,https://spatialdata-accabdn.opendata.arcgis.com/api/feed/dcat-ap/2.0.1.json,dcat
 Dundee City Council,https://data.dundeecity.gov.uk/api/feed/dcat-ap/2.0.1.json,dcat
 Perth and Kinross Council,https://data.pkc.gov.uk/api/feed/dcat-ap/2.0.1.json,dcat
