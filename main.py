@@ -6,7 +6,6 @@ import arcgis
 import usmart
 import ckan
 import dcat
-import east_ayrshire_scraper
 import moray_council_scraper
 import nls_scraper
 import sqa_scraper
@@ -57,7 +56,6 @@ if __name__ == "__main__":
 
     # Static scrapers each write a single CSV. Run them in isolation so one failing site doesn't stop the others.
     STATIC_SCRAPERS = [
-        ("East Ayrshire Council", east_ayrshire_scraper.main, "data/scraped-results/output_east_ayrshire.csv"),
         ("Moray Council", moray_council_scraper.main, "data/scraped-results/output_moray.csv"),
         ("National Library of Scotland", nls_scraper.main, "data/scraped-results/output_nls.csv"),
         ("SQA", sqa_scraper.main, "data/scraped-results/output_sqa.csv"),
