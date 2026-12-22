@@ -5,6 +5,7 @@ description = "Open Data Scotland scrapers and data pipeline"
 requires-python = ">=3.9"
 dependencies = [
     "beautifulsoup4>=4.12.2",
+    "certifi>=2026.4.22",
     "datefinder>=0.7.3",
     "loguru>=0.7.0",
     "Markdown>=3.4.3",

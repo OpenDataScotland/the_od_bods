@@ -4,9 +4,11 @@ from urllib.error import HTTPError, URLError
 import csv
 import json
 import os
+import ssl
 import time
 from functools import wraps
 from loguru import logger
+import certifi
 
 try:
     from run_report import report as run_report
@@ -15,6 +17,12 @@ except ImportError:
 
 # Seconds to wait for a response before giving up, so one slow source can't hang the run
 REQUEST_TIMEOUT = 60
+
+# Angus Council's server omits its intermediate certificate (#290), so we supply it.
+# Remove this once their certificate chain is fixed.
+_INTERMEDIATES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs", "gsrsaovsslca2018.pem")
+SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+SSL_CONTEXT.load_verify_locations(cafile=_INTERMEDIATES)
 
 class Processor:
     # Type should be one of the following: 'dcat', 'arcgis', 'usmart'
@@ -78,7 +86,7 @@ class Processor:
 
     @retry(HTTPError, tries=3, delay=60, backoff=2)
     def urlopen_with_retry(self, req):
-        return request.urlopen(req, timeout=REQUEST_TIMEOUT)
+        return request.urlopen(req, timeout=REQUEST_TIMEOUT, context=SSL_CONTEXT)
 
     def get_urls(self):
         with open("sources.csv", "r", encoding="utf-8") as file:
