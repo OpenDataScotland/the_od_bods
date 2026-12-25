@@ -33,26 +33,6 @@ def main():
     source_ckan["Source"] = "ckan API"
     # endregion
 
-    # region ArcGIS
-    ### From arcgis api
-    logger.info("Merging ArcGIS...")
-    source_arcgis = pd.DataFrame()
-    folder = "data/arcgis/"
-    for dirname, _, filenames in os.walk(folder):
-        for filename in filenames:
-            if filename.rsplit(".", 1)[1] == "csv":
-                source_arcgis = pd.concat(
-                    [
-                        source_arcgis,
-                        pd.read_csv(
-                            folder + r"/" + filename,
-                            parse_dates=["DateCreated", "DateUpdated"],
-                        ),
-                    ]
-                )
-    source_arcgis["Source"] = "arcgis API"
-    # endregion
-
     # # region uSmart
     # ### From usmart api
     # logger.info("Merging uSmart...")
@@ -144,7 +124,6 @@ def main():
     data = pd.concat(
         [
             source_ckan,
-            source_arcgis,
             # source_usmart,
             source_dcat,
             source_scraped,
@@ -195,6 +174,7 @@ def clean_data(dataframe):
         "East Ayrshire": "East Ayrshire Council",
         "Highland Council GIS Organisation": "Highland Council",
         "Scottish.Forestry": "Scottish Forestry",
+        "The Moray Council": "Moray Council",
         "Na h-Eileanan an Iar": "Comhairle nan Eilean Siar",
         "National Records Scotland": "National Records of Scotland",
         "Development, Safety and Regulation": "South Ayrshire Council",  # TEMP fix

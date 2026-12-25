@@ -9,7 +9,6 @@ from loguru import logger
 
 from usmart import ProcessorUSMART
 from dcat import ProcessorDCAT
-from arcgis import ProcessorARCGIS
 
 
 def get_urls():
@@ -40,8 +39,6 @@ def test_get_datasets(name, type):
             test_proc = ProcessorUSMART()
         case "dcat":
             test_proc = ProcessorDCAT()
-        case "arcgis":
-            test_proc = ProcessorARCGIS()
         case "ckan":
             # no python parser implemented
             return ()
@@ -60,7 +57,7 @@ def test_get_datasets(name, type):
 
 def main():
     url_list = get_urls()
-    supported_scrapers = ["USMART", "dcat", "arcgis"]
+    supported_scrapers = ["USMART", "dcat"]
 
     for name in url_list:
         logger.info("-> {} | {} | {}", name, url_list[name]['type'], url_list[name]['url'])
@@ -69,9 +66,6 @@ def main():
                 "tests\\mock_data\\" + url_list[name]["type"] + "\\" + name + ".json"
             )
             json_data = get_json(url_list[name]["url"])
-            if url_list[name]["type"] == "arcgis":
-                if "next" in json_data["meta"] and json_data["meta"]["next"]:
-                    del json_data["meta"]["next"]  # avoids link list urls
             save_json(json_data, location)
             test_get_datasets(name, url_list[name]["type"])
 

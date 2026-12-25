@@ -2,7 +2,6 @@ import sys
 from loguru import logger
 import utilities
 from run_report import report as run_report
-import arcgis
 import usmart
 import ckan
 import dcat
@@ -15,7 +14,6 @@ if __name__ == "__main__":
     logger.add("pipeline_{time}.log", level="INFO", retention=5)
 
     DATASET_PATHS = [
-        "data/arcgis/",
         "data/ckan/",
         "data/dcat/",
         "data/scraped-results/",
@@ -41,9 +39,6 @@ if __name__ == "__main__":
 
     logger.info("Set up log files")
     utilities.init_logs()
-
-    logger.info("Running ArcGIS scraper")
-    arcgis.processor.process()
 
     # logger.info("Running USMART scraper")
     # usmart.processor.process()

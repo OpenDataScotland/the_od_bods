@@ -25,7 +25,7 @@ SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 SSL_CONTEXT.load_verify_locations(cafile=_INTERMEDIATES)
 
 class Processor:
-    # Type should be one of the following: 'dcat', 'arcgis', 'usmart'
+    # Type should be one of the following: 'dcat', 'ckan', 'usmart'
     def __init__(self, type):
         self.type = type
         self.header = [
