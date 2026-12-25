@@ -1,80 +1,80 @@
 {
-  "started_at": "2026-12-18T17:28:28+00:00",
-  "finished_at": "2026-12-18T17:57:53+00:00",
+  "started_at": "2026-12-25T18:26:27+00:00",
+  "finished_at": "2026-12-25T19:07:47+00:00",
   "summary": {
-    "sources": 23,
-    "succeeded": 19,
-    "empty": 1,
-    "failed": 3,
-    "records": 10814,
-    "datasets": 2647,
-    "http_errors": 3
+    "sources": 22,
+    "succeeded": 17,
+    "empty": 0,
+    "failed": 5,
+    "records": 10959,
+    "datasets": 2477,
+    "http_errors": 4
   },
   "sources": [
     {
       "name": "renfrew",
       "processor": "arcgis",
-      "status": "ok",
-      "records": 85,
-      "datasets": 85,
+      "status": "failed",
+      "records": 0,
+      "datasets": 0,
       "previous_records": 85,
-      "http_errors": 0,
-      "duration_seconds": 1.7,
-      "error": null
+      "http_errors": 1,
+      "duration_seconds": 180.7,
+      "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(79dc9ae7552e4782bf66dadbdf049a0d,bcaad01ef27a4457b9c9406818eaca5d)"
     },
     {
       "name": "argyll_and_bute",
       "processor": "arcgis",
-      "status": "ok",
-      "records": 50,
-      "datasets": 50,
+      "status": "failed",
+      "records": 0,
+      "datasets": 0,
       "previous_records": 50,
-      "http_errors": 0,
-      "duration_seconds": 1.1,
-      "error": null
+      "http_errors": 1,
+      "duration_seconds": 180.8,
+      "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(2391aa86db9148d1857671888aefdc5f)"
     },
     {
       "name": "moray",
       "processor": "arcgis",
-      "status": "ok",
-      "records": 79,
-      "datasets": 79,
+      "status": "failed",
+      "records": 0,
+      "datasets": 0,
       "previous_records": 79,
-      "http_errors": 0,
-      "duration_seconds": 1.6,
-      "error": null
+      "http_errors": 1,
+      "duration_seconds": 180.7,
+      "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(b42b8e7bce20408684689845a268e8e6)"
     },
     {
       "name": "Scottish Forestry",
       "processor": "arcgis",
-      "status": "ok",
-      "records": 19,
-      "datasets": 19,
+      "status": "failed",
+      "records": 0,
+      "datasets": 0,
       "previous_records": 19,
-      "http_errors": 0,
-      "duration_seconds": 0.4,
-      "error": null
+      "http_errors": 1,
+      "duration_seconds": 180.7,
+      "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(e5fd7cc3821a4d41a4b1156a7dbed3cd)"
     },
     {
       "name": "Angus Council",
       "processor": "ckan",
-      "status": "failed",
-      "records": 0,
-      "datasets": 0,
+      "status": "ok",
+      "records": 136,
+      "datasets": 37,
       "previous_records": null,
-      "http_errors": 1,
-      "duration_seconds": 0.3,
-      "error": "No output produced (source may be unreachable). Last HTTP error:  [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)"
+      "http_errors": 0,
+      "duration_seconds": 65.9,
+      "error": null
     },
     {
       "name": "Spatial Hub",
       "processor": "ckan",
       "status": "ok",
-      "records": 1032,
-      "datasets": 492,
-      "previous_records": 1033,
-      "http_errors": 1,
-      "duration_seconds": 818.6,
+      "records": 1054,
+      "datasets": 493,
+      "previous_records": 1032,
+      "http_errors": 0,
+      "duration_seconds": 889.8,
       "error": null
     },
     {
@@ -85,7 +85,7 @@
       "datasets": 106,
       "previous_records": 1199,
       "http_errors": 0,
-      "duration_seconds": 170.1,
+      "duration_seconds": 176.2,
       "error": null
     },
     {
@@ -96,7 +96,7 @@
       "datasets": 291,
       "previous_records": 291,
       "http_errors": 0,
-      "duration_seconds": 415.0,
+      "duration_seconds": 420.2,
       "error": null
     },
     {
@@ -107,7 +107,7 @@
       "datasets": 52,
       "previous_records": 386,
       "http_errors": 0,
-      "duration_seconds": 6.1,
+      "duration_seconds": 6.6,
       "error": null
     },
     {
@@ -118,7 +118,7 @@
       "datasets": 138,
       "previous_records": 797,
       "http_errors": 0,
-      "duration_seconds": 12.4,
+      "duration_seconds": 16.7,
       "error": null
     },
     {
@@ -129,7 +129,7 @@
       "datasets": 64,
       "previous_records": 444,
       "http_errors": 0,
-      "duration_seconds": 7.2,
+      "duration_seconds": 9.1,
       "error": null
     },
     {
@@ -140,7 +140,7 @@
       "datasets": 10,
       "previous_records": 60,
       "http_errors": 0,
-      "duration_seconds": 1.7,
+      "duration_seconds": 1.8,
       "error": null
     },
     {
@@ -151,19 +151,19 @@
       "datasets": 124,
       "previous_records": 768,
       "http_errors": 0,
-      "duration_seconds": 11.3,
+      "duration_seconds": 14.1,
       "error": null
     },
     {
       "name": "north_lanarkshire",
       "processor": "dcat",
-      "status": "failed",
-      "records": 0,
-      "datasets": 0,
+      "status": "ok",
+      "records": 220,
+      "datasets": 25,
       "previous_records": null,
-      "http_errors": 1,
-      "duration_seconds": 180.7,
-      "error": "No output produced (source may be unreachable). Last HTTP error: 500 Internal Server Error"
+      "http_errors": 0,
+      "duration_seconds": 3.9,
+      "error": null
     },
     {
       "name": "Aberdeen City Council",
@@ -173,7 +173,7 @@
       "datasets": 56,
       "previous_records": 336,
       "http_errors": 0,
-      "duration_seconds": 6.8,
+      "duration_seconds": 7.0,
       "error": null
     },
     {
@@ -184,7 +184,7 @@
       "datasets": 140,
       "previous_records": 865,
       "http_errors": 0,
-      "duration_seconds": 14.6,
+      "duration_seconds": 17.8,
       "error": null
     },
     {
@@ -195,7 +195,7 @@
       "datasets": 76,
       "previous_records": 595,
       "http_errors": 0,
-      "duration_seconds": 8.3,
+      "duration_seconds": 10.5,
       "error": null
     },
     {
@@ -206,18 +206,7 @@
       "datasets": 680,
       "previous_records": 2878,
       "http_errors": 0,
-      "duration_seconds": 62.6,
-      "error": null
-    },
-    {
-      "name": "East Ayrshire Council",
-      "processor": "scraper",
-      "status": "empty",
-      "records": 0,
-      "datasets": 0,
-      "previous_records": 0,
-      "http_errors": 0,
-      "duration_seconds": 0.7,
+      "duration_seconds": 76.2,
       "error": null
     },
     {
@@ -228,7 +217,7 @@
       "datasets": 5,
       "previous_records": 5,
       "http_errors": 0,
-      "duration_seconds": 2.3,
+      "duration_seconds": 1.7,
       "error": null
     },
     {
@@ -239,7 +228,7 @@
       "datasets": 0,
       "previous_records": null,
       "http_errors": 0,
-      "duration_seconds": 0.3,
+      "duration_seconds": 0.2,
       "error": "AttributeError: 'NoneType' object has no attribute 'find_all'"
     },
     {
@@ -250,7 +239,7 @@
       "datasets": 36,
       "previous_records": 637,
       "http_errors": 0,
-      "duration_seconds": 37.9,
+      "duration_seconds": 36.1,
       "error": null
     },
     {
@@ -261,25 +250,30 @@
       "datasets": 144,
       "previous_records": 288,
       "http_errors": 0,
-      "duration_seconds": 2.4,
+      "duration_seconds": 3.3,
       "error": null
     }
   ],
   "http_errors": [
     {
-      "url": "https://opendata.angus.gov.uk/api/3/action/package_list",
-      "error_code": "",
-      "error_reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)"
+      "url": "https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(79dc9ae7552e4782bf66dadbdf049a0d,bcaad01ef27a4457b9c9406818eaca5d)",
+      "error_code": 410,
+      "error_reason": "Gone"
     },
     {
-      "url": "https://data.spatialhub.scot//api/3/action/package_show?id=paths_and_core_paths-ca",
-      "error_code": "",
-      "error_reason": "_ssl.c:1130: The handshake operation timed out"
+      "url": "https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(2391aa86db9148d1857671888aefdc5f)",
+      "error_code": 410,
+      "error_reason": "Gone"
     },
     {
-      "url": "https://gisdata-nlcmaps.opendata.arcgis.com/api/feed/dcat-ap/2.0.1.json",
-      "error_code": 500,
-      "error_reason": "Internal Server Error"
+      "url": "https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(b42b8e7bce20408684689845a268e8e6)",
+      "error_code": 410,
+      "error_reason": "Gone"
+    },
+    {
+      "url": "https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(e5fd7cc3821a4d41a4b1156a7dbed3cd)",
+      "error_code": 410,
+      "error_reason": "Gone"
     }
   ]
 }
