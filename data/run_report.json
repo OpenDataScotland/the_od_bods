@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-12-25T18:26:27+00:00",
-  "finished_at": "2026-12-25T19:07:47+00:00",
+  "started_at": "2027-01-01T19:32:43+00:00",
+  "finished_at": "2027-01-01T20:13:15+00:00",
   "summary": {
     "sources": 22,
     "succeeded": 17,
@@ -17,9 +17,9 @@
       "status": "failed",
       "records": 0,
       "datasets": 0,
-      "previous_records": 85,
+      "previous_records": null,
       "http_errors": 1,
-      "duration_seconds": 180.7,
+      "duration_seconds": 180.6,
       "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(79dc9ae7552e4782bf66dadbdf049a0d,bcaad01ef27a4457b9c9406818eaca5d)"
     },
     {
@@ -28,9 +28,9 @@
       "status": "failed",
       "records": 0,
       "datasets": 0,
-      "previous_records": 50,
+      "previous_records": null,
       "http_errors": 1,
-      "duration_seconds": 180.8,
+      "duration_seconds": 180.7,
       "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(2391aa86db9148d1857671888aefdc5f)"
     },
     {
@@ -39,7 +39,7 @@
       "status": "failed",
       "records": 0,
       "datasets": 0,
-      "previous_records": 79,
+      "previous_records": null,
       "http_errors": 1,
       "duration_seconds": 180.7,
       "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(b42b8e7bce20408684689845a268e8e6)"
@@ -50,7 +50,7 @@
       "status": "failed",
       "records": 0,
       "datasets": 0,
-      "previous_records": 19,
+      "previous_records": null,
       "http_errors": 1,
       "duration_seconds": 180.7,
       "error": "RuntimeError: Failed to fetch https://opendata.arcgis.com/api/v3/search?catalog[groupIds]=any(e5fd7cc3821a4d41a4b1156a7dbed3cd)"
@@ -61,9 +61,9 @@
       "status": "ok",
       "records": 136,
       "datasets": 37,
-      "previous_records": null,
+      "previous_records": 136,
       "http_errors": 0,
-      "duration_seconds": 65.9,
+      "duration_seconds": 65.7,
       "error": null
     },
     {
@@ -72,9 +72,9 @@
       "status": "ok",
       "records": 1054,
       "datasets": 493,
-      "previous_records": 1032,
+      "previous_records": 1054,
       "http_errors": 0,
-      "duration_seconds": 889.8,
+      "duration_seconds": 832.4,
       "error": null
     },
     {
@@ -85,7 +85,7 @@
       "datasets": 106,
       "previous_records": 1199,
       "http_errors": 0,
-      "duration_seconds": 176.2,
+      "duration_seconds": 177.1,
       "error": null
     },
     {
@@ -96,7 +96,7 @@
       "datasets": 291,
       "previous_records": 291,
       "http_errors": 0,
-      "duration_seconds": 420.2,
+      "duration_seconds": 421.9,
       "error": null
     },
     {
@@ -107,7 +107,7 @@
       "datasets": 52,
       "previous_records": 386,
       "http_errors": 0,
-      "duration_seconds": 6.6,
+      "duration_seconds": 6.8,
       "error": null
     },
     {
@@ -118,7 +118,7 @@
       "datasets": 138,
       "previous_records": 797,
       "http_errors": 0,
-      "duration_seconds": 16.7,
+      "duration_seconds": 16.4,
       "error": null
     },
     {
@@ -140,7 +140,7 @@
       "datasets": 10,
       "previous_records": 60,
       "http_errors": 0,
-      "duration_seconds": 1.8,
+      "duration_seconds": 2.1,
       "error": null
     },
     {
@@ -151,7 +151,7 @@
       "datasets": 124,
       "previous_records": 768,
       "http_errors": 0,
-      "duration_seconds": 14.1,
+      "duration_seconds": 13.8,
       "error": null
     },
     {
@@ -160,9 +160,9 @@
       "status": "ok",
       "records": 220,
       "datasets": 25,
-      "previous_records": null,
+      "previous_records": 220,
       "http_errors": 0,
-      "duration_seconds": 3.9,
+      "duration_seconds": 4.1,
       "error": null
     },
     {
@@ -173,7 +173,7 @@
       "datasets": 56,
       "previous_records": 336,
       "http_errors": 0,
-      "duration_seconds": 7.0,
+      "duration_seconds": 7.2,
       "error": null
     },
     {
@@ -184,7 +184,7 @@
       "datasets": 140,
       "previous_records": 865,
       "http_errors": 0,
-      "duration_seconds": 17.8,
+      "duration_seconds": 19.4,
       "error": null
     },
     {
@@ -195,7 +195,7 @@
       "datasets": 76,
       "previous_records": 595,
       "http_errors": 0,
-      "duration_seconds": 10.5,
+      "duration_seconds": 9.5,
       "error": null
     },
     {
@@ -206,7 +206,7 @@
       "datasets": 680,
       "previous_records": 2878,
       "http_errors": 0,
-      "duration_seconds": 76.2,
+      "duration_seconds": 81.2,
       "error": null
     },
     {
@@ -217,7 +217,7 @@
       "datasets": 5,
       "previous_records": 5,
       "http_errors": 0,
-      "duration_seconds": 1.7,
+      "duration_seconds": 1.8,
       "error": null
     },
     {
@@ -239,7 +239,7 @@
       "datasets": 36,
       "previous_records": 637,
       "http_errors": 0,
-      "duration_seconds": 36.1,
+      "duration_seconds": 37.6,
       "error": null
     },
     {
@@ -250,7 +250,7 @@
       "datasets": 144,
       "previous_records": 288,
       "http_errors": 0,
-      "duration_seconds": 3.3,
+      "duration_seconds": 3.0,
       "error": null
     }
   ],
